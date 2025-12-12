@@ -1,0 +1,294 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 35% 7%;
+    --foreground: 210 40% 98%;
+
+    --card: 230 35% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 230 35% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 180 100% 50%;
+    --primary-foreground: 230 35% 7%;
+
+    --secondary: 280 100% 65%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 230 25% 20%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 320 100% 60%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 230 30% 25%;
+    --input: 230 30% 20%;
+    --ring: 180 100% 50%;
+
+    --radius: 1rem;
+
+    /* Custom design tokens */
+    --glass-bg: 230 35% 15%;
+    --glass-border: 230 30% 30%;
+    --neon-cyan: 180 100% 50%;
+    --neon-magenta: 320 100% 60%;
+    --neon-purple: 280 100% 65%;
+    --success: 145 80% 45%;
+    --warning: 45 100% 55%;
+
+    --sidebar-background: 230 35% 10%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 180 100% 50%;
+    --sidebar-primary-foreground: 230 35% 7%;
+    --sidebar-accent: 230 25% 20%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 230 30% 25%;
+    --sidebar-ring: 180 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer components {
+  /* Glass Card Effect */
+  .glass-card {
+    @apply relative overflow-hidden rounded-2xl;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--glass-bg) / 0.8) 0%,
+      hsl(var(--glass-bg) / 0.4) 100%
+    );
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border) / 0.5);
+    box-shadow: 
+      0 8px 32px hsl(var(--background) / 0.3),
+      inset 0 1px 0 hsl(var(--foreground) / 0.05);
+  }
+
+  /* Neon Input */
+  .neon-input {
+    @apply w-full px-4 py-3 rounded-xl transition-all duration-300;
+    background: hsl(var(--input) / 0.6);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  .neon-input:focus {
+    outline: none;
+    border-color: hsl(var(--primary));
+    box-shadow: 
+      0 0 0 3px hsl(var(--primary) / 0.15),
+      0 0 20px hsl(var(--primary) / 0.3);
+  }
+
+  /* Neon Button */
+  .neon-button {
+    @apply relative px-8 py-3 rounded-xl font-semibold transition-all duration-300;
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 4px 20px hsl(var(--primary) / 0.4);
+  }
+
+  .neon-button:hover {
+    transform: scale(1.05);
+    box-shadow: 
+      0 6px 30px hsl(var(--primary) / 0.5),
+      0 0 40px hsl(var(--secondary) / 0.3);
+  }
+
+  .neon-button:active {
+    transform: scale(0.98);
+  }
+
+  /* Stat Box */
+  .stat-box {
+    @apply relative p-4 rounded-xl text-center;
+    background: hsl(var(--glass-bg) / 0.6);
+    border: 1px solid hsl(var(--border) / 0.3);
+  }
+
+  .stat-box.error {
+    border-color: hsl(var(--destructive) / 0.5);
+    box-shadow: 0 0 20px hsl(var(--destructive) / 0.2);
+  }
+
+  .stat-box.success {
+    border-color: hsl(var(--success) / 0.5);
+    box-shadow: 0 0 20px hsl(var(--success) / 0.2);
+  }
+
+  /* Recording Button */
+  .record-button {
+    @apply relative w-20 h-20 rounded-full flex items-center justify-center transition-all duration-300;
+    background: linear-gradient(135deg, hsl(var(--destructive)) 0%, hsl(var(--accent)) 100%);
+    box-shadow: 0 4px 20px hsl(var(--destructive) / 0.4);
+  }
+
+  .record-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 30px hsl(var(--destructive) / 0.5);
+  }
+
+  .record-button.recording {
+    animation: pulse-glow 1.5s ease-in-out infinite;
+  }
+
+  /* Waveform Animation */
+  .waveform {
+    @apply flex items-center justify-center gap-1 h-12;
+  }
+
+  .waveform-bar {
+    @apply w-1 bg-primary rounded-full;
+    animation: waveform-animation 1s ease-in-out infinite;
+  }
+
+  .waveform-bar:nth-child(1) { animation-delay: 0s; height: 30%; }
+  .waveform-bar:nth-child(2) { animation-delay: 0.1s; height: 50%; }
+  .waveform-bar:nth-child(3) { animation-delay: 0.2s; height: 80%; }
+  .waveform-bar:nth-child(4) { animation-delay: 0.3s; height: 60%; }
+  .waveform-bar:nth-child(5) { animation-delay: 0.4s; height: 40%; }
+  .waveform-bar:nth-child(6) { animation-delay: 0.5s; height: 70%; }
+  .waveform-bar:nth-child(7) { animation-delay: 0.6s; height: 50%; }
+  .waveform-bar:nth-child(8) { animation-delay: 0.7s; height: 30%; }
+
+  /* Radio Button Custom */
+  .radio-option {
+    @apply relative px-4 py-3 rounded-xl cursor-pointer transition-all duration-300;
+    background: hsl(var(--input) / 0.4);
+    border: 1px solid hsl(var(--border) / 0.3);
+  }
+
+  .radio-option:hover {
+    border-color: hsl(var(--primary) / 0.5);
+  }
+
+  .radio-option.selected {
+    background: hsl(var(--primary) / 0.15);
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.2);
+  }
+
+  /* Word Card */
+  .word-card {
+    @apply flex items-center justify-between p-3 rounded-lg;
+    background: hsl(var(--glass-bg) / 0.5);
+    border: 1px solid hsl(var(--border) / 0.3);
+  }
+
+  .word-card.error {
+    border-left: 3px solid hsl(var(--destructive));
+  }
+
+  .word-card.correct {
+    border-left: 3px solid hsl(var(--success));
+  }
+
+  /* Summary Card */
+  .summary-card {
+    @apply p-4 rounded-xl;
+    background: linear-gradient(135deg, hsl(var(--glass-bg) / 0.8) 0%, hsl(var(--glass-bg) / 0.4) 100%);
+    border: 1px solid hsl(var(--border) / 0.3);
+  }
+}
+
+@layer utilities {
+  /* Animations */
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(var(--destructive) / 0.5);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(var(--destructive) / 0.8), 0 0 60px hsl(var(--accent) / 0.4);
+    }
+  }
+
+  @keyframes waveform-animation {
+    0%, 100% {
+      transform: scaleY(0.5);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.4s ease-out forwards;
+  }
+
+  .animation-delay-100 { animation-delay: 0.1s; }
+  .animation-delay-200 { animation-delay: 0.2s; }
+  .animation-delay-300 { animation-delay: 0.3s; }
+  .animation-delay-400 { animation-delay: 0.4s; }
+  .animation-delay-500 { animation-delay: 0.5s; }
+
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+  }
+
+  /* Neon Glow Text */
+  .neon-text {
+    text-shadow: 0 0 10px hsl(var(--primary) / 0.5), 0 0 20px hsl(var(--primary) / 0.3);
+  }
+}
